@@ -88,4 +88,40 @@
   });
 
   document.querySelector('#year').textContent = String(new Date().getFullYear());
+
+  const desktopNavLinks = document.querySelectorAll('.desktop-nav a');
+  desktopNavLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      desktopNavLinks.forEach(other => other.classList.remove('is-active'));
+      link.classList.add('is-active');
+    });
+  });
+
+  function closePanel() {
+    document.querySelectorAll('main > section.is-open').forEach(el => el.classList.remove('is-open'));
+    document.querySelectorAll('.panel-close').forEach(button => button.remove());
+    document.body.classList.remove('panel-open');
+  }
+  document.querySelectorAll('.desktop-nav a, .mobile-nav a').forEach(link => {
+    link.addEventListener('click', event => {
+      const target = link.getAttribute('href');
+      if (!target || !target.startsWith('#')) return;
+      const section = document.querySelector(target);
+      if (!section || !section.matches('#about, #services, #products, #clients')) return;
+      event.preventDefault();
+      closePanel();
+      section.classList.add('is-open');
+      document.body.classList.add('panel-open');
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'panel-close';
+      close.textContent = 'Close ✕';
+      close.addEventListener('click', closePanel);
+      section.appendChild(close);
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closePanel();
+  });
 })();
