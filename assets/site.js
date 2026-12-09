@@ -102,7 +102,7 @@
     document.querySelectorAll('.panel-close').forEach(button => button.remove());
     document.body.classList.remove('panel-open');
   }
-  document.querySelectorAll('.desktop-nav a, .mobile-nav a').forEach(link => {
+  document.querySelectorAll('.desktop-nav a, .mobile-nav a, .hero-actions .text-link').forEach(link => {
     link.addEventListener('click', event => {
       const target = link.getAttribute('href');
       if (!target || !target.startsWith('#')) return;
